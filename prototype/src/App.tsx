@@ -90,14 +90,6 @@ function Shell({ allowed, userName, userRole, pendingSync, syncStatus, syncDetai
       </main>
 
       <footer className="foot">
-        {SYNC_ENABLED && (
-          <div className={`sync-pill ${syncStatus}`}>
-            {syncStatus === "ok" && <>☁️ Sincronización entre dispositivos activa</>}
-            {syncStatus === "connecting" && <>⏳ Conectando con la nube…</>}
-            {syncStatus === "error" && <>⚠️ Sin conexión con la nube {syncDetail} — revisá la tabla/políticas en Supabase</>}
-            {syncStatus === "off" && <>Sincronización desactivada</>}
-          </div>
-        )}
         Prototipo · firmas <b>Ed25519</b> reales + cadena de auditoría <b>SHA-256</b>.
         {!SYNC_ENABLED && <><br />Demo de un dispositivo: la validación se refleja dentro de <b>este mismo navegador</b>.</>}
       </footer>
