@@ -210,9 +210,9 @@ export function Familias() {
           <p className="note demo-note">🔎 <b>Demo de un dispositivo:</b> el estado se actualiza cuando el retiro se valida en <b>este mismo navegador</b>. Si el docente escanea desde otro teléfono, acá no se reflejará (haría falta un backend compartido).</p>
         )}
         <table className="tbl">
-          <thead><tr><th>Alumno</th><th>Retira</th><th>Motivo</th><th>Estado</th></tr></thead>
+          <thead><tr><th>Alumno</th><th>Retira</th><th>Motivo</th><th>Estado</th><th></th></tr></thead>
           <tbody>
-            {myTokens.length === 0 && <tr><td colSpan={4} className="muted">Todavía no autorizaste retiros.</td></tr>}
+            {myTokens.length === 0 && <tr><td colSpan={5} className="muted">Todavía no autorizaste retiros.</td></tr>}
             {myTokens.slice(0, 8).map((t) => {
               const st = store.effectiveStatus(t);
               const stu = store.studentById(t.claims.sub);
@@ -223,6 +223,11 @@ export function Familias() {
                   <td>{g?.name}</td>
                   <td>{t.reason}</td>
                   <td><span className={`pill ${st}`}>{statusLabel(st)}</span></td>
+                  <td>
+                    {(st === "active" || st === "scheduled") && (
+                      <button className="mini-btn" onClick={() => store.revokeToken(t.jti)} aria-label={`Anular el pase de ${stu?.name ?? "alumno"}`}>Anular</button>
+                    )}
+                  </td>
                 </tr>
               );
             })}

@@ -1229,7 +1229,12 @@ class Store {
     if (!verify(encoded, sig, this.state.institutionKey.pub)) {
       return { ok: false, reason: "Firma inválida (QR no auténtico)" };
     }
-    const claims = JSON.parse(new TextDecoder().decode(b64(encoded))) as TokenClaims;
+    let claims: TokenClaims;
+    try {
+      claims = JSON.parse(new TextDecoder().decode(b64(encoded))) as TokenClaims;
+    } catch {
+      return { ok: false, reason: "Formato de QR inválido" };
+    }
     const skew = this.state.settings.clockSkewSeconds * 1000;
     const now = Date.now();
     if (now > claims.exp + skew) return { ok: false, reason: "QR vencido (TTL superado)", claims };
@@ -1269,6 +1274,10 @@ class Store {
       if (token && token.status === "consumed") {
         this.appendAudit("pickup_failed", claims.jti, teacherId, "QR ya consumido (servidor)");
         return { ok: false, reason: "QR ya consumido (validación autoritativa del servidor)" };
+      }
+      if (token && token.status === "revoked") {
+        this.appendAudit("pickup_failed", claims.jti, teacherId, "QR revocado por la familia (servidor)");
+        return { ok: false, reason: "Pase cancelado por la familia (revocado)" };
       }
     }
 
