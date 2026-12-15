@@ -39,14 +39,12 @@ export function downloadCsvTemplate() {
 
 /** Plantilla Excel con una hoja por tipo (Salas / Alumnos / Docentes). */
 export async function downloadXlsxTemplate() {
-  const XLSX = await import("xlsx");
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(SALAS), "Salas");
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ALUMNOS), "Alumnos");
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(DOCENTES), "Docentes");
-  const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-  downloadBlob(
-    new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
-    "plantilla-eduplop.xlsx"
-  );
+  const { default: writeXlsxFile } = await import("write-excel-file/browser");
+  const rows = (data: string[][]) => data.map((r) => r.map((value) => ({ value })));
+  const blob = await writeXlsxFile([
+    { sheet: "Salas", data: rows(SALAS) },
+    { sheet: "Alumnos", data: rows(ALUMNOS) },
+    { sheet: "Docentes", data: rows(DOCENTES) },
+  ]).toBlob();
+  downloadBlob(blob, "plantilla-eduplop.xlsx");
 }

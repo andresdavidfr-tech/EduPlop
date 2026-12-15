@@ -48,8 +48,8 @@ export function CargaAsistida() {
       const content = await readImportFile(f);
       setText(content);
       analizar(content);
-    } catch {
-      setErr("No pude leer el archivo. Probá con CSV, Excel (.xlsx) o texto.");
+    } catch (ex) {
+      setErr(ex instanceof Error && ex.message.includes(".xls antiguo") ? ex.message : "No pude leer el archivo. Probá con CSV, Excel (.xlsx) o texto.");
     } finally {
       setLoading(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -91,7 +91,7 @@ export function CargaAsistida() {
         <button className="ghost" onClick={() => fileRef.current?.click()} disabled={loading} aria-busy={loading}>
           {loading ? <><span className="spinner" aria-hidden="true" style={{ marginRight: 6, verticalAlign: "-2px" }} />Leyendo…</> : "📎 Subir archivo (CSV / Excel)"}
         </button>
-        <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv,text/plain" hidden onChange={onFile} />
+        <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain" hidden onChange={onFile} />
         <span className="muted small">o pegá el texto abajo</span>
       </div>
       <div className="row gap wrap" style={{ marginBottom: 10 }}>
