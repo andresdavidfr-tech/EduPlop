@@ -5,6 +5,8 @@ import { Logo } from "../components/Logo";
 
 const ENTRY_LABEL: Record<string, string> = { family: "Familia", teacher: "Docente", director: "Administración" };
 
+const ENTRY_ICON: Record<string, string> = { family: "👨‍👩‍👧", teacher: "🧑‍🏫", director: "🏫" };
+
 export function Login() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -26,13 +28,16 @@ export function Login() {
 
         {error && <div className="login-error" role="alert">{error}</div>}
 
-        <div className="login-demo">
-          <p className="muted small">Elegí cómo querés entrar:</p>
-          {DEMO_ACCOUNTS.map((u) => (
-            <button key={u.email} className="demo-chip" onClick={() => quick(u)} disabled={loading}>
-              <b>{ENTRY_LABEL[u.role] ?? ROLE_LABEL[u.role]}</b>
-            </button>
-          ))}
+        <div className="role-picker" role="group" aria-label="Elegí cómo querés entrar">
+          <p className="muted small">Elegí cómo querés entrar</p>
+          <div className="role-row">
+            {DEMO_ACCOUNTS.map((u) => (
+              <button key={u.email} className="role-btn" onClick={() => quick(u)} disabled={loading}>
+                <span className={`role-circle role-${u.role}`} aria-hidden="true">{ENTRY_ICON[u.role]}</span>
+                <span className="role-label">{ENTRY_LABEL[u.role] ?? ROLE_LABEL[u.role]}</span>
+              </button>
+            ))}
+          </div>
           {loading && <p className="muted small" role="status">Entrando…</p>}
         </div>
       </div>

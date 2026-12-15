@@ -800,3 +800,15 @@ textarea:focus { border-color: var(--brand); outline: none; }
 /* Botón "Ingresar" del login: degradé azul → violeta (izq → der) */
 .login-card .primary { background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%); border: none; }
 .login-card .primary:hover { background: linear-gradient(90deg, #1d4ed8 0%, #6d28d9 100%); box-shadow: var(--shadow-brand); }
+
+/* Login: selección de perfil con botones redondos */
+.role-picker { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.role-row { display: flex; justify-content: center; align-items: flex-start; gap: 16px; flex-wrap: wrap; width: 100%; }
+.role-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: none; padding: 4px; cursor: pointer; width: 96px; font: inherit; color: var(--text, #0f172a); }
+.role-btn:disabled { opacity: .6; cursor: default; }
+.role-circle { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 2px solid #c7d2fe; box-shadow: 0 6px 16px rgba(79,70,229,.15); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.role-btn:hover:not(:disabled) .role-circle, .role-btn:focus-visible .role-circle { transform: translateY(-3px); border-color: #6366f1; box-shadow: 0 10px 22px rgba(79,70,229,.28); }
+.role-btn:focus-visible { outline: none; }
+.role-btn:focus-visible .role-circle { outline: 3px solid #4338ca; outline-offset: 3px; }
+.role-label { font-weight: 700; font-size: 0.8125rem; color: #3730a3; }
+@media (max-width: 400px) { .role-row { gap: 6px; } .role-btn { width: 88px; } .role-circle { width: 76px; height: 76px; font-size: 2rem; } }
