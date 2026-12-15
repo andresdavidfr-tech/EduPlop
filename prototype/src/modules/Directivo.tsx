@@ -50,7 +50,8 @@ export function Directivo() {
   const autorizadosActivos = store.guardians().filter((g) => !state.revokedGuardians.includes(g.id)).length;
   const incidentesAbiertos = state.incidents.filter((i) => i.status === "open");
   const pasesActivos = state.tokens.filter((t) => ["active", "scheduled"].includes(store.effectiveStatus(t))).length;
-  const fechaLarga = new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+  const fechaTxt = new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+  const fechaLarga = fechaTxt.charAt(0).toUpperCase() + fechaTxt.slice(1);
 
   return (
     <div className="grid">
@@ -60,7 +61,7 @@ export function Directivo() {
       <section className="card span2">
         <div className="row between">
           <h2>Resumen del día</h2>
-          <span className="muted small" style={{ textTransform: "capitalize" }}>{fechaLarga}</span>
+          <span className="muted small">{fechaLarga}</span>
         </div>
         {incidentesAbiertos.length > 0 && (
           <div className="note alert-note">
