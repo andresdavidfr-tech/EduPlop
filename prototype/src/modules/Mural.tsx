@@ -151,12 +151,14 @@ function PostCard({ post, liked, onOpen }: { post: MuralPost; liked: boolean; on
   );
 }
 
-/** Si una imagen no carga (p. ej. el generador de IA), muestra una genérica. */
+/** Si una imagen no carga (p. ej. el generador de IA), muestra un placeholder local. */
 function onImgError(e: React.SyntheticEvent<HTMLImageElement>) {
   const t = e.currentTarget;
   if (t.dataset.fb) return;
   t.dataset.fb = "1";
-  t.src = "https://picsum.photos/seed/eduplop-mural/640/640";
+  // Placeholder propio (SVG embebido): no depende de ningún servicio externo.
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#e0e7ff'/><stop offset='1' stop-color='#f3e8ff'/></linearGradient></defs><rect width='640' height='640' fill='url(#g)'/><text x='320' y='350' font-size='120' text-anchor='middle'>🖼️</text></svg>";
+  t.src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
 function MediaGrid({ media, onOpen }: { media: MuralMedia[]; onOpen: (i: number) => void }) {
